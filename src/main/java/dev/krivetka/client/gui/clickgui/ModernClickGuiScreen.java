@@ -220,6 +220,17 @@ public final class ModernClickGuiScreen extends KitScreen {
         if (hover(mx, my, x, by + 38, w, 15)) hint = "Hides the whole client; a recovery code appears in your local chat";
     }
 
+    private void askDisableAll() {
+        confirm("Are you sure you want to turn off all KRIVETKA CLIENT functions?", "All modules, visual and cosmetic effects stop. Settings are kept, functions can be turned on again manually.", "Confirm", () -> {
+            int n = dev.krivetka.client.ClientControl.disableAll();
+            dev.krivetka.client.notification.Notifications.info("All functions disabled", n + " modules turned off, settings saved");
+        });
+    }
+
+    private void askSelfDestruct() {
+        confirm("Do you really want to disable KRIVETKA CLIENT?", "The client interface disappears. A recovery code is shown in your local chat \u2014 type it into chat to bring everything back.", "Confirm", dev.krivetka.client.ClientControl::selfDestruct);
+    }
+
     private void ghostIcon(DrawContext ctx, int mx, int my, int x, int y, int w, String glyph, String tip, Runnable r) {
         boolean hov = hover(mx, my, x, y, w, 16);
         Render2D.roundRect(ctx, x, y, w, 16, 4, hov ? Theme.SURFACE_2 : Theme.SURFACE);
