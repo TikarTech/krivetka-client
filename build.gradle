@@ -1,0 +1,75 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // 2.2: MP3 decoding (JLayer, LGPL) and WEBP images (TwelveMonkeys, BSD) bundled as jar-in-jar
+    implementation "javazoom:jlayer:1.0.1"
+    include "javazoom:jlayer:1.0.1"
+    implementation "com.twelvemonkeys.imageio:imageio-webp:3.12.0"
+    ["imageio-webp", "imageio-core", "imageio-metadata"].each { include "com.twelvemonkeys.imageio:${it}:3.12.0" }
+    ["common-lang", "common-io", "common-image"].each { include "com.twelvemonkeys.common:${it}:3.12.0" }
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") { expand "version": project.version }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = 'UTF-8' }
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar { from("LICENSE") { rename { "${it}_${project.base.archivesName.get()}" } } }
+
+// In-game client tests (Fabric Client GameTest API). Not included in the release JAR.
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "krivetka-gametest"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
+loom {
+    accessWidenerPath = file("src/main/resources/krivetka.accesswidener")
+    runs {
+        configureEach {
+            vmArgs "-Xmx1600m", "-XX:ActiveProcessorCount=4"
+        }
+        // Same client gametest, but in a run directory that is NOT wiped between launches.
+        // Used to verify persistence across a real restart (phase 1 run, then phase 2 run).
+        clientGameTestPersist {
+            client()
+            name = "Client GameTest (persistent dir)"
+            source sourceSets.gametest
+            runDir = "build/run/clientGameTestPersist"
+            property "fabric.client.gametest"
+            property "fabric.client.gametest.testModResourcesPath", file("src/gametest/resources").absolutePath
+            ideConfigGenerated = false
+        }
+    }
+}
+
+tasks.matching { it.name == "runClientGameTestPersist" }.configureEach {
+    doFirst {
+        def dir = file("build/run/clientGameTestPersist"); dir.mkdirs()
+        new File(dir, "eula.txt").text = "eula=true\n"
+    }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "krivetka",
+  "version": "${version}",
+  "name": "KRIVETKA CLIENT",
+  "description": "A premium visual client for Minecraft Java Edition.",
+  "authors": [
+    "KRIVETKA"
+  ],
+  "license": "MIT",
+  "icon": "assets/krivetka/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.krivetka.client.KrivetkaClient"
+    ]
+  },
+  "mixins": [
+    "krivetka.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "accessWidener": "krivetka.accesswidener"
+}

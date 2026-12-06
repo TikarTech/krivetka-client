@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "krivetka-gametest",
+  "version": "1.0.0",
+  "name": "KRIVETKA CLIENT tests",
+  "environment": "client",
+  "entrypoints": { "fabric-client-gametest": ["dev.krivetka.gametest.KrivetkaClientGameTest"] },
+  "depends": { "krivetka": "*" }
+}

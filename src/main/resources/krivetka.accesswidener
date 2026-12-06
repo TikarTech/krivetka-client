@@ -1,0 +1,20 @@
+accessWidener v2 named
+accessible class net/minecraft/client/gui/DrawContext$ScissorStack
+accessible field net/minecraft/client/gui/DrawContext scissorStack Lnet/minecraft/client/gui/DrawContext$ScissorStack;
+accessible field net/minecraft/client/gui/DrawContext state Lnet/minecraft/client/gui/render/state/GuiRenderState;
+accessible method net/minecraft/client/render/RenderLayer of (Ljava/lang/String;Lnet/minecraft/client/render/RenderSetup;)Lnet/minecraft/client/render/RenderLayer;
+accessible field net/minecraft/client/MinecraftClient fontManager Lnet/minecraft/client/font/FontManager;
+accessible field net/minecraft/client/font/FontManager fontStorages Ljava/util/Map;
+accessible field net/minecraft/client/font/FontManager textureManager Lnet/minecraft/client/texture/TextureManager;
+accessible field net/minecraft/client/font/FontManager anyFonts Lnet/minecraft/client/font/FontManager$Fonts;
+accessible field net/minecraft/client/font/FontManager advanceValidatedFonts Lnet/minecraft/client/font/FontManager$Fonts;
+accessible class net/minecraft/client/font/FontManager$Fonts
+accessible method net/minecraft/client/font/FontManager getActiveFilters (Lnet/minecraft/client/option/GameOptions;)Ljava/util/Set;
+accessible field net/minecraft/client/font/FontStorage allFonts Ljava/util/List;
+accessible field net/minecraft/client/toast/ToastManager visibleEntries Ljava/util/List;
+accessible class net/minecraft/client/toast/ToastManager$Entry
+accessible field net/minecraft/client/toast/ToastManager$Entry topIndex I
+accessible field net/minecraft/client/toast/ToastManager$Entry requiredSpaceCount I
+accessible field net/minecraft/client/gui/widget/TextFieldWidget selectionEnd I
+accessible field net/minecraft/client/gui/widget/TextFieldWidget firstCharacterIndex I
+accessible field net/minecraft/client/gui/screen/ChatScreen chatField Lnet/minecraft/client/gui/widget/TextFieldWidget;
