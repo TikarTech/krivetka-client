@@ -1,51 +1,51 @@
-name Build
+name: Build
 
-on
-  push
-    branches [main, master]
-    tags [v]
-  pull_request
-  workflow_dispatch        # ручной запуск вкладка Actions - Build - Run workflow
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
 
-permissions
-  contents write           # нужно только для публикации релиза по тегу
+permissions:
+  contents: write
 
-jobs
-  build
-    runs-on ubuntu-latest
-    timeout-minutes 30
-    steps
-      - name Checkout
-        uses actionscheckout@v4
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name Set up JDK 21
-        uses actionssetup-java@v4
-        with
-          distribution temurin
-          java-version 21
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
 
-      - name Set up Gradle (cache)
-        uses gradleactionssetup-gradle@v4
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
 
-      - name Make gradlew executable
-        run chmod +x .gradlew
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
 
-      - name Build
-        run .gradlew build --no-daemon --stacktrace
+      - name: Build
+        run: ./gradlew build --no-daemon --stacktrace
 
-      - name Upload jar
-        uses actionsupload-artifact@v4
-        with
-          name krivetka-client
-          path 
-            buildlibs.jar
-            !buildlibs-sources.jar
-          if-no-files-found error
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: krivetka-client
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+          if-no-files-found: error
 
-      - name Publish release (only for v tags)
-        if startsWith(github.ref, 'refstagsv')
-        uses softpropsaction-gh-release@v2
-        with
-          files 
-            buildlibs.jar
-            !buildlibs-sources.jar
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
